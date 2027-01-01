@@ -175,6 +175,10 @@ button:focus-visible {
   margin: 24px auto 0;
 }
 
+.portada-secciones {
+  margin: 14px auto 0;
+}
+
 .secciones button {
   display: inline-flex;
   min-height: 42px;
@@ -188,6 +192,14 @@ button:focus-visible {
   color: var(--papel);
   font-size: .95rem;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.portada-secciones button {
+  border-color: rgb(255 255 255 / 48%);
+  background: linear-gradient(135deg, #ffd5df, var(--rosa));
+  box-shadow: 0 8px 22px rgb(194 24 75 / 25%), inset 0 1px 0 rgb(255 255 255 / 70%);
+  color: var(--tinta);
+  font-weight: 700;
 }
 
 .secciones button:focus-visible,
@@ -300,6 +312,11 @@ button:focus-visible {
     transform: translateY(-2px);
     border-color: var(--rosa);
     background: rgb(255 194 206 / 12%);
+  }
+
+  .portada-secciones button:hover {
+    border-color: #fff;
+    background: linear-gradient(135deg, #ffe2e9, #ffc2ce);
   }
 
   .volver-seccion:hover {
