@@ -2,7 +2,7 @@ const razones=["Porque contigo puedo ser yo mismo","Porque tu sonrisa me arregla
 let i=0;
 let origenGaleria='carta';
 const $=id=>document.getElementById(id);
-function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<n;k++){const s=document.createElement('span');const moño=Math.random()<.5;s.className=`vuela ${moño?'moño':'corazon'}`;s.textContent=moño?'🎀':'♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.setProperty('--duracion',3.5+Math.random()*2.5+'s');document.body.append(s);setTimeout(()=>s.remove(),7500)}}
+function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<n;k++){const s=document.createElement('span');const tipo=Math.random();const clase=tipo<.34?'moño':tipo<.67?'flor':'corazon';s.className=`vuela ${clase}`;s.textContent=clase==='moño'?'🎀':clase==='flor'?'🌸':'♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.setProperty('--duracion',3.5+Math.random()*2.5+'s');document.body.append(s);setTimeout(()=>s.remove(),7500)}}
 lluvia(2);
 setInterval(()=>lluvia(2),700);
 $('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('carta');lluvia(35)};
