@@ -24,6 +24,7 @@ lluvia(n===razones.length-1?30:6);
 
 function mostrarVista(vista){
 const esCarta=vista==='carta';
+$('cerrar').hidden=!esCarta;
 $('carta').hidden=!esCarta;
 $('secciones').hidden=!esCarta;
 $('galeria').hidden=vista!=='galeria';
