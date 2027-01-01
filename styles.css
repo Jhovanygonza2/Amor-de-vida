@@ -353,6 +353,7 @@ button:focus-visible {
   box-shadow: 0 6px 18px rgb(194 24 75 / 28%);
   color: #fff;
   font-size: 1.7rem;
+  animation: latido 1.5s ease-in-out infinite;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -610,6 +611,14 @@ button:focus-visible {
 @keyframes aparecer {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes latido {
+  0%, 100% { scale: 1; }
+  18% { scale: 1.13; }
+  34% { scale: 1; }
+  48% { scale: 1.09; }
+  64% { scale: 1; }
 }
 
 @keyframes caer {
