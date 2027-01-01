@@ -244,18 +244,6 @@ button:focus-visible {
   transition: color 180ms ease, transform 180ms ease;
 }
 
-.volver-icono {
-  display: grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(255 194 206 / 12%);
-  color: var(--rosa);
-  font-size: 1.2rem;
-  line-height: 1;
-}
-
 .galeria h2 {
   margin-bottom: .25rem;
   color: var(--rosa);
@@ -438,13 +426,6 @@ button:focus-visible {
   transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
-#mas::after {
-  content: "→";
-  font-size: 1.2em;
-  line-height: 1;
-  transition: transform 200ms ease;
-}
-
 #mas:active {
   transform: scale(.97);
 }
@@ -534,9 +515,6 @@ button:focus-visible {
     box-shadow: 0 8px 18px rgb(194 24 75 / 24%);
   }
 
-  #mas:hover::after {
-    transform: translateX(2px);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
