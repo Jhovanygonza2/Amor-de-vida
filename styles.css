@@ -29,6 +29,7 @@
 html {
   min-height: 100%;
   background: var(--noche);
+  scroll-behavior: smooth;
   padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
 }
 
@@ -166,6 +167,40 @@ button:focus-visible {
   text-align: right;
 }
 
+.secciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto 0;
+}
+
+.secciones a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgb(255 194 206 / 34%);
+  border-radius: 999px;
+  background: rgb(255 245 236 / 7%);
+  color: var(--papel);
+  font-size: .95rem;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.secciones a:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 4px;
+}
+
+.galeria,
+.razones {
+  scroll-margin-top: 1.5rem;
+}
+
 /* Galería de recuerdos */
 .galeria {
   margin-top: 3.5rem;
@@ -246,6 +281,12 @@ button:focus-visible {
 }
 
 @media (hover: hover) {
+  .secciones a:hover {
+    transform: translateY(-2px);
+    border-color: var(--rosa);
+    background: rgb(255 194 206 / 12%);
+  }
+
   .fotos figure:hover {
     z-index: 1;
     box-shadow: 0 14px 28px rgb(0 0 0 / 30%);
