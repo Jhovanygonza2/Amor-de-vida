@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261231-3">
-    <script src="script.js?v=20261231-3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261231-5">
+    <script src="script.js?v=20261231-5" defer></script>
   </head>
   <body>
     <main>
@@ -44,35 +44,48 @@
           <p class="galeria-intro">Pequeños recuerdos de una historia que quiero seguir viviendo contigo.</p>
           <div class="fotos">
             <figure class="foto-destacada">
-              <img src="fotos/flores-juntos.jpeg" alt="Los dos con flores durante la propuesta" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: los dos con flores durante la propuesta"><img src="fotos/flores-juntos.jpeg" alt="Los dos con flores durante la propuesta" loading="lazy" decoding="async"></button>
               <figcaption>El día que cambió todo</figcaption>
             </figure>
             <figure>
-              <img src="fotos/vestido-rosa.jpeg" alt="Ella frente a unas cortinas rosas" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: ella frente a unas cortinas rosas"><img src="fotos/vestido-rosa.jpeg" alt="Ella frente a unas cortinas rosas" loading="lazy" decoding="async"></button>
               <figcaption>Así de hermosa, siempre</figcaption>
             </figure>
             <figure>
-              <img src="fotos/noche-especial.jpeg" alt="Los dos juntos durante una noche especial" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: los dos juntos durante una noche especial"><img src="fotos/noche-especial.jpeg" alt="Los dos juntos durante una noche especial" loading="lazy" decoding="async"></button>
               <figcaption>Una noche que nunca olvidaré</figcaption>
             </figure>
             <figure>
-              <img src="fotos/propuesta.jpeg" alt="Los dos abrazados bajo un arco de flores" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: los dos abrazados bajo un arco de flores"><img src="fotos/propuesta.jpeg" alt="Los dos abrazados bajo un arco de flores" loading="lazy" decoding="async"></button>
               <figcaption>Mi momento favorito contigo</figcaption>
             </figure>
             <figure>
-              <img src="fotos/beso.jpeg" alt="Un beso entre los dos" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: un beso entre los dos"><img src="fotos/beso.jpeg" alt="Un beso entre los dos" loading="lazy" decoding="async"></button>
               <figcaption>Donde sea, si es contigo</figcaption>
             </figure>
             <figure>
-              <img src="fotos/retrato-rayas.jpeg" alt="Un retrato de ella con blusa a rayas" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: ella con blusa a rayas"><img src="fotos/retrato-rayas.jpeg" alt="Un retrato de ella con blusa a rayas" loading="lazy" decoding="async"></button>
               <figcaption>Tu mirada que siempre me encanta</figcaption>
             </figure>
             <figure>
-              <img src="fotos/retrato-blanco-negro.jpeg" alt="Retrato de ella en blanco y negro" loading="lazy" decoding="async">
+              <button class="foto-abrir" type="button" aria-label="Ampliar foto: retrato de ella en blanco y negro"><img src="fotos/retrato-blanco-negro.jpeg" alt="Retrato de ella en blanco y negro" loading="lazy" decoding="async"></button>
               <figcaption>Mi persona favorita</figcaption>
             </figure>
           </div>
+          <div class="sorpresa">
+            <p class="sorpresa-pista">Todavía guardé algo para ti</p>
+            <button class="sorpresa-corazon" id="sorpresa-boton" type="button" aria-label="Revelar mensaje sorpresa" aria-expanded="false" aria-controls="mensaje-sorpresa">♥</button>
+            <p class="mensaje-sorpresa" id="mensaje-sorpresa" hidden>Si pudiera volver a elegir, volvería a elegirte a ti. Gracias por hacer mi vida más bonita. Te amo.</p>
+          </div>
         </section>
+
+        <dialog class="visor-foto" id="visor-foto" aria-labelledby="visor-pie">
+          <form method="dialog" class="visor-cerrar-form">
+            <button class="visor-cerrar" type="submit" aria-label="Cerrar foto ampliada">×</button>
+          </form>
+          <img id="visor-imagen" alt="">
+          <p id="visor-pie"></p>
+        </dialog>
 
         <section class="razones" id="razones" aria-label="Razones por las que te amo">
           <p class="razones-etiqueta">UN DETALLE HECHO PARA TI</p>

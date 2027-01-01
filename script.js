@@ -20,6 +20,24 @@ i++;
 lluvia(n===razones.length-1?30:6);
 };
 
+document.querySelectorAll('.foto-abrir').forEach(boton=>{
+boton.onclick=()=>{
+const imagen=boton.querySelector('img'),figura=boton.closest('figure');
+$('visor-imagen').src=imagen.currentSrc||imagen.src;
+$('visor-imagen').alt=imagen.alt;
+$('visor-pie').textContent=figura.querySelector('figcaption').textContent;
+$('visor-foto').showModal();
+};
+});
+
+$('sorpresa-boton').onclick=()=>{
+const boton=$('sorpresa-boton'),mensaje=$('mensaje-sorpresa');
+const abierta=boton.getAttribute('aria-expanded')==='true';
+mensaje.hidden=abierta;
+boton.setAttribute('aria-expanded',String(!abierta));
+boton.setAttribute('aria-label',abierta?'Revelar mensaje sorpresa':'Ocultar mensaje sorpresa');
+};
+
 function mostrarVista(vista){
 const esCarta=vista==='carta';
 $('cerrar').hidden=!esCarta;

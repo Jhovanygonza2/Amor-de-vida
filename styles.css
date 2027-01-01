@@ -281,6 +281,21 @@ button:focus-visible {
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
+.foto-abrir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.foto-abrir:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: -4px;
+}
+
 .fotos img {
   display: block;
   width: 100%;
@@ -313,6 +328,101 @@ button:focus-visible {
   object-position: center 42%;
 }
 
+.sorpresa {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 194 206 / 18%);
+}
+
+.sorpresa-pista {
+  color: rgb(255 245 236 / 82%);
+  font-size: .98rem;
+}
+
+.sorpresa-corazon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 6px 18px rgb(194 24 75 / 28%);
+  color: #fff;
+  font-size: 1.7rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.mensaje-sorpresa {
+  max-width: 30rem;
+  padding: 18px 20px;
+  border: 1px solid rgb(255 194 206 / 28%);
+  border-radius: 16px;
+  background: rgb(255 245 236 / 7%);
+  color: var(--papel);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  animation: aparecer 350ms ease-out both;
+}
+
+.visor-foto {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: min(92vw, 900px);
+  max-width: none;
+  max-height: 92svh;
+  padding: clamp(12px, 3vw, 22px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(255 194 206 / 30%);
+  border-radius: 20px;
+  background: #2d0c20;
+  box-shadow: 0 28px 90px rgb(0 0 0 / 55%);
+  color: var(--papel);
+}
+
+.visor-foto::backdrop {
+  background: rgb(15 2 10 / 82%);
+  backdrop-filter: blur(4px);
+}
+
+.visor-cerrar-form {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.visor-cerrar {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgb(255 194 206 / 25%);
+  border-radius: 12px;
+  background: rgb(255 245 236 / 7%);
+  color: var(--rosa);
+  font: 1.6rem/1 Arial, sans-serif;
+}
+
+#visor-imagen {
+  display: block;
+  width: 100%;
+  max-height: 76svh;
+  border-radius: 10px;
+  background: var(--noche);
+  object-fit: contain;
+}
+
+#visor-pie {
+  margin-top: 12px;
+  color: var(--rosa);
+  font-size: 1.05rem;
+}
+
 @media (hover: hover) {
   .secciones button:hover {
     transform: translateY(-1px);
@@ -339,6 +449,15 @@ button:focus-visible {
 
   .fotos figure:hover img {
     transform: scale(1.035);
+  }
+
+  .sorpresa-corazon:hover {
+    transform: scale(1.08);
+    box-shadow: 0 9px 24px rgb(194 24 75 / 36%);
+  }
+
+  .visor-cerrar:hover {
+    background: rgb(255 194 206 / 13%);
   }
 }
 
