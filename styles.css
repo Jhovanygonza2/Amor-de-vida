@@ -38,7 +38,7 @@ body {
   min-height: 100svh;
   place-items: center;
   overflow-x: hidden;
-  padding: 32px 20px;
+  padding: max(28px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
   background: radial-gradient(circle at 50% 30%, var(--vino), var(--noche) 72%) var(--noche);
   color: var(--papel);
   font: 1.15rem/1.7 Newsreader, Georgia, serif;
@@ -66,10 +66,12 @@ h1 {
 }
 
 button {
+  appearance: none;
   border: 0;
   color: inherit;
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -85,6 +87,7 @@ button:focus-visible {
   width: min(100%, 380px);
   aspect-ratio: 3 / 2;
   margin: 40px auto 28px;
+  padding: 0;
   border-radius: 10px;
   background: var(--papel-sobre);
   box-shadow: var(--sombra-profunda);
@@ -138,6 +141,7 @@ button:focus-visible {
 
 /* Carta */
 .carta {
+  border: 1px solid rgb(255 255 255 / 35%);
   padding: clamp(28px, 7vw, 52px);
   border-radius: 6px;
   background: var(--papel);
@@ -339,11 +343,6 @@ button:focus-visible {
 .vuela.corazon {
   color: #ff6f8c;
   text-shadow: 0 2px 5px rgb(112 24 68 / 45%);
-}
-
-@keyframes latido {
-  15%, 45% { scale: 1.14; }
-  30%, 60% { scale: 1; }
 }
 
 @keyframes abrir {

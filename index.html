@@ -1,50 +1,77 @@
 <!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Para ti, mi amor</title>
-<meta name="claude:search" content="Una carta de amor interactiva para una novia. Se abre un sobre con sello de corazón para leer el mensaje y se descubren razones en tarjetas numeradas. Fondo color vino, papel crema y letra manuscrita.">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<main>
-<section id="portada">
-<h1>Tienes una carta</h1>
-<button class="sobre" id="abrir" aria-label="Abrir la carta"><span class="sello" aria-hidden="true">♥</span></button>
-<p class="pista">Toca el sobre para abrirla</p>
-</section>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#230515">
+    <meta name="description" content="Una carta de amor interactiva, llena de recuerdos, razones y pequeños detalles hechos para ti.">
+    <title>Para ti, mi amor</title>
 
-<div id="contenido" hidden>
-<article class="carta">
-<h1>Te amo demasiado</h1>
-<p>A veces no encuentro la forma de explicarte todo lo que siento, así que quise hacerte algo solo para ti.</p>
-<p>Gracias por estar conmigo, por tu risa y por hacer que un día cualquiera se vuelva especial. Me haces muy feliz y quiero seguir eligiéndote todos los días.</p>
-<p class="firma">Con todo mi amor,<br>Jhovany</p>
-</article>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section id="portada" aria-labelledby="titulo-portada">
+        <h1 id="titulo-portada">Tienes una carta</h1>
+        <button class="sobre" id="abrir" type="button" aria-label="Abrir la carta">
+          <span class="sello" aria-hidden="true">♥</span>
+        </button>
+        <p class="pista">Toca el sobre para abrirla</p>
+      </section>
 
-<section class="galeria" aria-labelledby="titulo-galeria">
-<h2 id="titulo-galeria">Nuestros momentos</h2>
-<p class="galeria-intro">Pequeños recuerdos de una historia que quiero seguir viviendo contigo.</p>
-<div class="fotos">
-<figure class="foto-destacada"><img src="fotos/flores-juntos.jpeg" alt="Los dos con flores durante la propuesta" loading="lazy"><figcaption>El día que cambió todo</figcaption></figure>
-<figure><img src="fotos/vestido-rosa.jpeg" alt="Ella frente a unas cortinas rosas" loading="lazy"><figcaption>Así de hermosa, siempre</figcaption></figure>
-<figure><img src="fotos/noche-especial.jpeg" alt="Los dos juntos durante una noche especial" loading="lazy"><figcaption>Una noche que nunca olvidaré</figcaption></figure>
-<figure><img src="fotos/propuesta.jpeg" alt="Los dos abrazados bajo un arco de flores" loading="lazy"><figcaption>Mi momento favorito contigo</figcaption></figure>
-<figure><img src="fotos/beso.jpeg" alt="Un beso entre los dos" loading="lazy"><figcaption>Donde sea, si es contigo</figcaption></figure>
-<figure><img src="fotos/retrato-rayas.jpeg" alt="Un retrato de ella con blusa a rayas" loading="lazy"><figcaption>Tu mirada que siempre me encanta</figcaption></figure>
-<figure><img src="fotos/retrato-blanco-negro.jpeg" alt="Retrato de ella en blanco y negro" loading="lazy"><figcaption>Mi persona favorita</figcaption></figure>
-</div>
-</section>
+      <section id="contenido" aria-label="La carta y nuestros recuerdos" hidden>
+        <article class="carta" aria-labelledby="titulo-carta">
+          <h1 id="titulo-carta">Te amo demasiado</h1>
+          <p>A veces no encuentro la forma de explicarte todo lo que siento, así que quise hacerte algo solo para ti.</p>
+          <p>Gracias por estar conmigo, por tu risa y por hacer que un día cualquiera se vuelva especial. Me haces muy feliz y quiero seguir eligiéndote todos los días.</p>
+          <p class="firma">Con todo mi amor,<br>Jhovany</p>
+        </article>
 
-<section class="razones" aria-live="polite">
-<p class="razon" id="razon">¿Quieres saber por qué te amo?</p>
-<p class="cuenta" id="cuenta">6 razones para quererte</p>
-<button id="mas">Ver una razón</button>
-</section>
-</div>
-</main>
-<script src="script.js"></script>
-</body>
+        <section class="galeria" aria-labelledby="titulo-galeria">
+          <h2 id="titulo-galeria">Nuestros momentos</h2>
+          <p class="galeria-intro">Pequeños recuerdos de una historia que quiero seguir viviendo contigo.</p>
+          <div class="fotos">
+            <figure class="foto-destacada">
+              <img src="fotos/flores-juntos.jpeg" alt="Los dos con flores durante la propuesta" loading="lazy" decoding="async">
+              <figcaption>El día que cambió todo</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/vestido-rosa.jpeg" alt="Ella frente a unas cortinas rosas" loading="lazy" decoding="async">
+              <figcaption>Así de hermosa, siempre</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/noche-especial.jpeg" alt="Los dos juntos durante una noche especial" loading="lazy" decoding="async">
+              <figcaption>Una noche que nunca olvidaré</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/propuesta.jpeg" alt="Los dos abrazados bajo un arco de flores" loading="lazy" decoding="async">
+              <figcaption>Mi momento favorito contigo</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/beso.jpeg" alt="Un beso entre los dos" loading="lazy" decoding="async">
+              <figcaption>Donde sea, si es contigo</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/retrato-rayas.jpeg" alt="Un retrato de ella con blusa a rayas" loading="lazy" decoding="async">
+              <figcaption>Tu mirada que siempre me encanta</figcaption>
+            </figure>
+            <figure>
+              <img src="fotos/retrato-blanco-negro.jpeg" alt="Retrato de ella en blanco y negro" loading="lazy" decoding="async">
+              <figcaption>Mi persona favorita</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="razones" aria-label="Razones por las que te amo">
+          <p class="razon" id="razon" aria-live="polite" aria-atomic="true">¿Quieres saber por qué te amo?</p>
+          <p class="cuenta" id="cuenta">6 razones para quererte</p>
+          <button id="mas" type="button">Ver una razón</button>
+        </section>
+      </section>
+    </main>
+  </body>
 </html>
