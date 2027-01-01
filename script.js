@@ -5,6 +5,7 @@ function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matc
 lluvia(2);
 setInterval(()=>lluvia(2),700);
 $('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;lluvia(35)};
+$('cerrar').onclick=()=>{$('contenido').hidden=true;$('portada').hidden=false;$('abrir').focus()};
 $('mas').onclick=()=>{
 const r=$('razon'),n=i%razones.length;
 r.textContent=razones[n];
