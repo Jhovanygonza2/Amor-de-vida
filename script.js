@@ -10,8 +10,6 @@ $('cerrar').onclick=()=>{$('contenido').hidden=true;$('portada').hidden=false;$(
 $('ver-momentos-portada').onclick=()=>{origenGaleria='portada';$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('galeria');$('volver-galeria').focus()};
 $('ver-galeria').onclick=()=>{origenGaleria='carta';mostrarVista('galeria');$('volver-galeria').focus()};
 $('volver-galeria').onclick=()=>{if(origenGaleria==='portada'){$('contenido').hidden=true;$('portada').hidden=false;$('ver-momentos-portada').focus()}else{mostrarVista('carta');$('ver-galeria').focus()}};
-$('ver-razones').onclick=()=>{mostrarVista('razones');$('volver-razones').focus()};
-$('volver-razones').onclick=()=>{mostrarVista('carta');$('ver-razones').focus()};
 $('mas').onclick=()=>{
 const r=$('razon'),n=i%razones.length;
 r.textContent=razones[n];
@@ -28,6 +26,6 @@ $('cerrar').hidden=!esCarta;
 $('carta').hidden=!esCarta;
 $('secciones').hidden=!esCarta;
 $('galeria').hidden=vista!=='galeria';
-$('razones').hidden=vista!=='razones';
+$('razones').hidden=!esCarta;
 window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
