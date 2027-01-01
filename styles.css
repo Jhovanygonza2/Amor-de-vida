@@ -343,6 +343,8 @@ button:focus-visible {
 }
 
 .sorpresa-corazon {
+  position: relative;
+  isolation: isolate;
   display: grid;
   width: 54px;
   height: 54px;
@@ -353,8 +355,24 @@ button:focus-visible {
   box-shadow: 0 6px 18px rgb(194 24 75 / 28%);
   color: #fff;
   font-size: 1.7rem;
-  animation: latido 1.5s ease-in-out infinite;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  animation: halo-latido 1.7s ease-in-out infinite;
+  transition: transform 180ms ease;
+}
+
+.sorpresa-corazon::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4px;
+  border: 1px solid rgb(255 194 206 / 48%);
+  border-radius: inherit;
+  content: "";
+  animation: onda-latido 1.7s ease-out infinite;
+}
+
+.corazon-pulso {
+  display: block;
+  line-height: 1;
+  animation: corazon-latido 1.7s ease-in-out infinite;
 }
 
 .mensaje-sorpresa {
@@ -613,12 +631,23 @@ button:focus-visible {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes latido {
-  0%, 100% { scale: 1; }
-  18% { scale: 1.13; }
-  34% { scale: 1; }
-  48% { scale: 1.09; }
-  64% { scale: 1; }
+@keyframes corazon-latido {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.12); }
+  20% { transform: scale(1); }
+  32% { transform: scale(1.22); }
+  46% { transform: scale(1); }
+}
+
+@keyframes halo-latido {
+  0%, 100% { box-shadow: 0 5px 14px rgb(194 24 75 / 20%); }
+  32% { box-shadow: 0 8px 26px rgb(255 111 140 / 42%); }
+}
+
+@keyframes onda-latido {
+  0%, 18% { opacity: 0; transform: scale(.9); }
+  32% { opacity: .55; }
+  78%, 100% { opacity: 0; transform: scale(1.55); }
 }
 
 @keyframes caer {
