@@ -414,18 +414,30 @@ button:focus-visible {
 }
 
 .cerrar {
-  display: inline-flex;
+  display: flex;
+  width: max-content;
   min-height: 42px;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  padding: 8px 15px;
-  border: 1px solid rgb(255 194 206 / 30%);
+  gap: 9px;
+  margin: 0 0 18px auto;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid rgb(255 194 206 / 35%);
   border-radius: 999px;
-  background: rgb(255 245 236 / 7%);
-  color: var(--rosa);
+  background: rgb(255 245 236 / 9%);
+  color: var(--papel);
   font-size: .95rem;
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.cerrar-icono {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 194 206 / 15%);
+  color: var(--rosa);
+  font: 1.35rem/1 Arial, sans-serif;
 }
 
 .vuela {
@@ -466,7 +478,8 @@ button:focus-visible {
 
 @media (hover: hover) {
   .cerrar:hover {
-    transform: translateX(-2px);
+    transform: translateY(-1px);
+    border-color: rgb(255 194 206 / 60%);
     background: rgb(255 194 206 / 13%);
   }
 
