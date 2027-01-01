@@ -5,7 +5,16 @@ const $=id=>document.getElementById(id);
 function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<n;k++){const s=document.createElement('span');const tipo=Math.random();const clase=tipo<.34?'moño':tipo<.67?'flor':'corazon';s.className=`vuela ${clase}`;s.textContent=clase==='moño'?'🎀':clase==='flor'?'🌸':'♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.setProperty('--duracion',3.5+Math.random()*2.5+'s');document.body.append(s);setTimeout(()=>s.remove(),7500)}}
 lluvia(2);
 setInterval(()=>lluvia(2),700);
-$('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('carta');lluvia(35)};
+$('abrir').onclick=()=>{
+const portada=$('portada'),sobre=$('abrir');
+if(portada.classList.contains('abriendo'))return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+portada.hidden=true;$('contenido').hidden=false;mostrarVista('carta');lluvia(35);return;
+}
+portada.classList.add('abriendo');
+sobre.disabled=true;
+setTimeout(()=>{portada.hidden=true;portada.classList.remove('abriendo');sobre.disabled=false;$('contenido').hidden=false;mostrarVista('carta');lluvia(35)},650);
+};
 $('cerrar').onclick=()=>{$('contenido').hidden=true;$('portada').hidden=false;$('abrir').focus()};
 $('ver-momentos-portada').onclick=()=>{origenGaleria='portada';$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('galeria');$('volver-galeria').focus()};
 $('ver-galeria').onclick=()=>{origenGaleria='carta';mostrarVista('galeria');$('volver-galeria').focus()};
