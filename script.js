@@ -1,0 +1,14 @@
+const razones=["Porque contigo puedo ser yo mismo","Porque tu sonrisa me arregla el día","Porque me das paz","Porque contigo hasta lo sencillo es bonito","Porque pienso en ti y sonrío","Porque eres tú, y con eso me basta"];
+let i=0;
+const $=id=>document.getElementById(id);
+function lluvia(n){for(let k=0;k<n;k++){const s=document.createElement('span');s.className='vuela';s.textContent='♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';document.body.append(s);setTimeout(()=>s.remove(),6000)}}
+$('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;lluvia(35)};
+$('mas').onclick=()=>{
+const r=$('razon'),n=i%razones.length;
+r.textContent=razones[n];
+r.classList.remove('nueva');void r.offsetWidth;r.classList.add('nueva');
+$('cuenta').textContent='Razón '+(n+1)+' de '+razones.length;
+$('mas').textContent=n===razones.length-1?'Volver a empezar':'Otra razón';
+i++;
+lluvia(n===razones.length-1?30:6);
+};

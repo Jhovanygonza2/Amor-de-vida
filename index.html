@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para ti, mi amor</title>
+<meta name="claude:search" content="Una carta de amor interactiva para una novia. Se abre un sobre con sello de corazón para leer el mensaje y se descubren razones en tarjetas numeradas. Fondo color vino, papel crema y letra manuscrita.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz@0,6..72;1,6..72&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section id="portada">
+<h1>Tienes una carta</h1>
+<button class="sobre" id="abrir" aria-label="Abrir la carta"><span class="sello" aria-hidden="true">♥</span></button>
+<p class="pista">Toca el sobre para abrirla</p>
+</section>
+
+<div id="contenido" hidden>
+<article class="carta">
+<h1>Te amo demasiado</h1>
+<p>A veces no encuentro la forma de explicarte todo lo que siento, así que quise hacerte algo solo para ti.</p>
+<p>Gracias por estar conmigo, por tu risa y por hacer que un día cualquiera se vuelva especial. Me haces muy feliz y quiero seguir eligiéndote todos los días.</p>
+<p class="firma">Con todo mi amor,<br>Jhovany</p>
+</article>
+
+<section class="razones" aria-live="polite">
+<p class="razon" id="razon">¿Quieres saber por qué te amo?</p>
+<p class="cuenta" id="cuenta">Hay 6 razones guardadas aquí</p>
+<button id="mas">Ver una razón</button>
+</section>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
