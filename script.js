@@ -4,8 +4,12 @@ const $=id=>document.getElementById(id);
 function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<n;k++){const s=document.createElement('span');const moño=Math.random()<.5;s.className=`vuela ${moño?'moño':'corazon'}`;s.textContent=moño?'🎀':'♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.setProperty('--duracion',3.5+Math.random()*2.5+'s');document.body.append(s);setTimeout(()=>s.remove(),7500)}}
 lluvia(2);
 setInterval(()=>lluvia(2),700);
-$('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;lluvia(35)};
+$('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('carta');lluvia(35)};
 $('cerrar').onclick=()=>{$('contenido').hidden=true;$('portada').hidden=false;$('abrir').focus()};
+$('ver-galeria').onclick=()=>{mostrarVista('galeria');$('volver-galeria').focus()};
+$('volver-galeria').onclick=()=>{mostrarVista('carta');$('ver-galeria').focus()};
+$('ver-razones').onclick=()=>{mostrarVista('razones');$('volver-razones').focus()};
+$('volver-razones').onclick=()=>{mostrarVista('carta');$('ver-razones').focus()};
 $('mas').onclick=()=>{
 const r=$('razon'),n=i%razones.length;
 r.textContent=razones[n];
@@ -15,3 +19,12 @@ $('mas').textContent=n===razones.length-1?'Volver a empezar':'Otra razón';
 i++;
 lluvia(n===razones.length-1?30:6);
 };
+
+function mostrarVista(vista){
+const esCarta=vista==='carta';
+$('carta').hidden=!esCarta;
+$('secciones').hidden=!esCarta;
+$('galeria').hidden=vista!=='galeria';
+$('razones').hidden=vista!=='razones';
+window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}

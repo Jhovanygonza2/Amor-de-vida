@@ -175,7 +175,7 @@ button:focus-visible {
   margin: 24px auto 0;
 }
 
-.secciones a {
+.secciones button {
   display: inline-flex;
   min-height: 42px;
   align-items: center;
@@ -187,11 +187,11 @@ button:focus-visible {
   background: rgb(255 245 236 / 7%);
   color: var(--papel);
   font-size: .95rem;
-  text-decoration: none;
   transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.secciones a:focus-visible {
+.secciones button:focus-visible,
+.volver-seccion:focus-visible {
   outline: 3px solid var(--rosa);
   outline-offset: 4px;
 }
@@ -209,6 +209,21 @@ button:focus-visible {
   border-radius: 24px;
   background: linear-gradient(155deg, rgb(255 245 236 / 9%), rgb(112 24 68 / 12%));
   box-shadow: 0 24px 55px rgb(0 0 0 / 18%);
+}
+
+.volver-seccion {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 8px 15px;
+  border: 1px solid rgb(255 194 206 / 30%);
+  border-radius: 999px;
+  background: rgb(255 245 236 / 7%);
+  color: var(--rosa);
+  font-size: .95rem;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .galeria h2 {
@@ -281,10 +296,15 @@ button:focus-visible {
 }
 
 @media (hover: hover) {
-  .secciones a:hover {
+  .secciones button:hover {
     transform: translateY(-2px);
     border-color: var(--rosa);
     background: rgb(255 194 206 / 12%);
+  }
+
+  .volver-seccion:hover {
+    transform: translateX(-2px);
+    background: rgb(255 194 206 / 13%);
   }
 
   .fotos figure:hover {
