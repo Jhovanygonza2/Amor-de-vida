@@ -1,13 +1,15 @@
 const razones=["Porque contigo puedo ser yo mismo","Porque tu sonrisa me arregla el día","Porque me das paz","Porque contigo hasta lo sencillo es bonito","Porque pienso en ti y sonrío","Porque eres tú, y con eso me basta"];
 let i=0;
+let origenGaleria='carta';
 const $=id=>document.getElementById(id);
 function lluvia(n){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<n;k++){const s=document.createElement('span');const moño=Math.random()<.5;s.className=`vuela ${moño?'moño':'corazon'}`;s.textContent=moño?'🎀':'♥';s.style.left=Math.random()*95+'vw';s.style.fontSize=14+Math.random()*28+'px';s.style.animationDelay=Math.random()*1.5+'s';s.style.setProperty('--duracion',3.5+Math.random()*2.5+'s');document.body.append(s);setTimeout(()=>s.remove(),7500)}}
 lluvia(2);
 setInterval(()=>lluvia(2),700);
 $('abrir').onclick=()=>{$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('carta');lluvia(35)};
 $('cerrar').onclick=()=>{$('contenido').hidden=true;$('portada').hidden=false;$('abrir').focus()};
-$('ver-galeria').onclick=()=>{mostrarVista('galeria');$('volver-galeria').focus()};
-$('volver-galeria').onclick=()=>{mostrarVista('carta');$('ver-galeria').focus()};
+$('ver-momentos-portada').onclick=()=>{origenGaleria='portada';$('portada').hidden=true;$('contenido').hidden=false;mostrarVista('galeria');$('volver-galeria').focus()};
+$('ver-galeria').onclick=()=>{origenGaleria='carta';mostrarVista('galeria');$('volver-galeria').focus()};
+$('volver-galeria').onclick=()=>{if(origenGaleria==='portada'){$('contenido').hidden=true;$('portada').hidden=false;$('ver-momentos-portada').focus()}else{mostrarVista('carta');$('ver-galeria').focus()}};
 $('ver-razones').onclick=()=>{mostrarVista('razones');$('volver-razones').focus()};
 $('volver-razones').onclick=()=>{mostrarVista('carta');$('ver-razones').focus()};
 $('mas').onclick=()=>{
