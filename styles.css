@@ -203,10 +203,21 @@ button:focus-visible {
 .vuela {
   position: fixed;
   z-index: 5;
-  bottom: -40px;
+  top: -48px;
   color: #ff6f8c;
   pointer-events: none;
-  animation: subir 4s ease-in forwards;
+  line-height: 1;
+  animation: caer var(--duracion, 5s) linear forwards;
+}
+
+.vuela.moño {
+  color: #ff9db9;
+  filter: drop-shadow(0 2px 4px rgb(112 24 68 / 45%));
+}
+
+.vuela.corazon {
+  color: #ff6f8c;
+  text-shadow: 0 2px 5px rgb(112 24 68 / 45%);
 }
 
 @keyframes latido {
@@ -224,8 +235,10 @@ button:focus-visible {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes subir {
-  to { opacity: 0; transform: translateY(-110vh) rotate(35deg); }
+@keyframes caer {
+  0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(4vw, 110vh, 0) rotate(360deg); }
 }
 
 @media (hover: hover) {
