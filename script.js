@@ -9,7 +9,7 @@ $('mas').onclick=()=>{
 const r=$('razon'),n=i%razones.length;
 r.textContent=razones[n];
 r.classList.remove('nueva');void r.offsetWidth;r.classList.add('nueva');
-$('cuenta').textContent='Razón '+(n+1)+' de '+razones.length;
+$('cuenta').textContent='Razón '+String(n+1).padStart(2,'0')+' de '+String(razones.length).padStart(2,'0');
 $('mas').textContent=n===razones.length-1?'Volver a empezar':'Otra razón';
 i++;
 lluvia(n===razones.length-1?30:6);
